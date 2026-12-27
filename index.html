@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبدل روزانه دلار و یورو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --input-bg: #f8fafc;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+      padding: 32px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .rate-badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      direction: ltr;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 4px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .currency-tag {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 1rem;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      margin-left: 10px;
+      direction: ltr;
+    }
+
+    input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding: 12px 0;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .swap-row {
+      display: flex;
+      justify-content: center;
+      margin: -6px 0 10px;
+    }
+
+    .swap-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .swap-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: rotate(180deg);
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <h1>مبدل روزانه دلار و یورو</h1>
+      <div class="rate-badge" id="rateBadge">در حال دریافت نرخ...</div>
+    </div>
+
+    <div class="input-group">
+      <label id="fromLabel"><span>مبلغ ورودی (دلار آمریکا)</span></label>
+      <div class="input-wrapper">
+        <span class="currency-tag" id="fromTag">USD $</span>
+        <input type="number" id="fromAmount" value="100" step="any" min="0" placeholder="0.00" />
+      </div>
+    </div>
+
+    <div class="swap-row">
+      <button class="swap-btn" id="swapBtn" title="جابجایی ارزها">⇅</button>
+    </div>
+
+    <div class="input-group">
+      <label id="toLabel"><span>مبلغ معادل (یورو)</span></label>
+      <div class="input-wrapper">
+        <span class="currency-tag" id="toTag">EUR €</span>
+        <input type="text" id="toAmount" readonly placeholder="0.00" />
+      </div>
+    </div>
+
+    <button class="copy-btn" id="copyBtn">کپی کردن مبلغ خروجی</button>
+
+    <div class="footer">
+      <div>منبع نرخ: <strong id="sourceName">Frankfurter API (ECB)</strong></div>
+      <div>آخرین به‌روزرسانی: <strong id="updateTime">---</strong></div>
+    </div>
+  </div>
+
+  <script>
+    let rateUsdToEur = null;
+    let isUsdToEur = true;
+
+    const fromAmountEl = document.getElementById('fromAmount');
+    const toAmountEl = document.getElementById('toAmount');
+    const fromLabelEl = document.getElementById('fromLabel');
+    const toLabelEl = document.getElementById('toLabel');
+    const fromTagEl = document.getElementById('fromTag');
+    const toTagEl = document.getElementById('toTag');
+    const rateBadgeEl = document.getElementById('rateBadge');
+    const sourceNameEl = document.getElementById('sourceName');
+    const updateTimeEl = document.getElementById('updateTime');
+    const swapBtn = document.getElementById('swapBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    async function loadRate() {
+      try {
+        // ابتدا فایل rate.json تولید شده توسط ربات ساعت 8 صبح را می‌خواند
+        const res = await fetch('./rate.json?t=' + Date.now());
+        if (!res.ok) throw new Error('rate.json not found');
+        const data = await res.json();
+        rateUsdToEur = data.usd_to_eur;
+        sourceNameEl.textContent = data.source;
+        updateTimeEl.textContent = `${data.updated_at_tehran} (به وقت تهران)`;
+      } catch (err) {
+        // حالت پشتیبان در صورت اجرا شدن قبل از اولین آپدیت ربات
+        const res = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR');
+        const data = await res.json();
+        rateUsdToEur = data.rates.EUR;
+        sourceNameEl.textContent = 'Frankfurter API (European Central Bank)';
+        updateTimeEl.textContent = `${data.date} (زنده)`;
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      if (!rateUsdToEur) return;
+      const val = parseFloat(fromAmountEl.value);
+
+      if (isUsdToEur) {
+        fromLabelEl.innerHTML = '<span>مبلغ ورودی (دلار آمریکا)</span>';
+        toLabelEl.innerHTML = '<span>مبلغ معادل (یورو)</span>';
+        fromTagEl.textContent = 'USD $';
+        toTagEl.textContent = 'EUR €';
+        rateBadgeEl.textContent = `1 USD = ${rateUsdToEur.toFixed(4)} EUR`;
+        toAmountEl.value = isNaN(val) ? '' : (val * rateUsdToEur).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else {
+        const inv = 1 / rateUsdToEur;
+        fromLabelEl.innerHTML = '<span>مبلغ ورودی (یورو)</span>';
+        toLabelEl.innerHTML = '<span>مبلغ معادل (دلار آمریکا)</span>';
+        fromTagEl.textContent = 'EUR €';
+        toTagEl.textContent = 'USD $';
+        rateBadgeEl.textContent = `1 EUR = ${inv.toFixed(4)} USD`;
+        toAmountEl.value = isNaN(val) ? '' : (val * inv).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+    }
+
+    fromAmountEl.addEventListener('input', updateUI);
+
+    swapBtn.addEventListener('click', () => {
+      isUsdToEur = !isUsdToEur;
+      updateUI();
+    });
+
+    copyBtn.addEventListener('click', () => {
+      if (!toAmountEl.value) return;
+      const rawValue = toAmountEl.value.replace(/,/g, '');
+      navigator.clipboard.writeText(rawValue).then(() => {
+        copyBtn.textContent = 'کپی شد! ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'کپی کردن مبلغ خروجی';
+          copyBtn.classList.remove('copied');
+        }, 1800);
+      });
+    });
+
+    loadRate();
+  </script>
+</body>
+</html>
